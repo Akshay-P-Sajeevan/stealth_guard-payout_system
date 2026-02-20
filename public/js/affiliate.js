@@ -23,7 +23,7 @@ function setStatus(id, message, ok) {
         clearTimeout(el._statusTimeout);
         el._statusTimeout = setTimeout(function () {
             el.style.display = 'none';
-        }, 5000);
+        }, 1000);
     }
 }
 
@@ -43,6 +43,10 @@ function appendUserToSelects(user) {
 
 function appendUserRow(user) {
     const tbody = document.querySelector('#user-table tbody');
+    const placeholder = tbody.querySelector('tr td[colspan="5"]');
+    if (placeholder) {
+        placeholder.closest('tr').remove();
+    }
     const tr = document.createElement('tr');
     tr.setAttribute('data-user-row', String(user.id));
     const tdId = document.createElement('td');
